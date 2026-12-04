@@ -1,0 +1,33 @@
+# Mirrors the main branch to the internal GitLab repo, so SPIN/RIVM users
+# without GitHub access can still find and clone the package.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+name: Mirror to GitLab
+
+permissions: read-all
+
+jobs:
+  mirror-main-to-gitlab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0 # full history, not just the latest commit
+
+      # Deploy key with write access to the GitLab repo. Add it as a repo
+      # secret: GitHub repo Settings -> Secrets and variables -> Actions.
+      - name: Setup SSH for GitLab
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.GITLAB_DEPLOY_KEY }}" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan gitlab.rivm.nl >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Push main to GitLab
+        run: |
+          git remote add gitlab git@gitlab.rivm.nl:spin/rovis-group/rovis.echarts.git
+          git push gitlab HEAD:main --force
