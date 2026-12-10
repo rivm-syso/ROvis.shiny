@@ -1,0 +1,68 @@
+# This repository adheres to the publiccode.yml standard by including this
+# metadata file that makes public software easily discoverable.
+# More info at https://github.com/publiccodeyml/publiccode.yml
+
+publiccodeYmlVersion: "0.4"
+
+name: ROvis.shiny
+applicationSuite: ROvis
+url: "https://github.com/rivm-syso/ROvis.shiny"
+landingURL: "https://rivm-syso.github.io/ROvis.shiny/"
+softwareVersion: "0.1.0"
+
+logo: "man/figures/logo.png"
+
+softwareType: library
+platforms:
+  - web
+
+categories:
+  - it-development
+  - data-visualization
+
+developmentStatus: stable
+
+description:
+  en:
+    shortDescription: >-
+      Shiny building blocks for interactive data visualisations in
+      Rijksoverheid style.
+    longDescription: >
+      ROvis.shiny provides a suite of 'shiny' UI building blocks and server
+      modules for interactive data visualisation dashboards and
+      applications, styled to the Rijksoverheid (Dutch national government)
+      house style. It offers ready-made panels for displaying and switching
+      between 'plotly', 'echarts4r', 'ggplot2' and other chart types, as
+      well as accessible data tables, so teams can build interactive
+      government dashboards without re-implementing Rijkshuisstijl layout
+      and styling from scratch. The package is part of the ROvis family
+      and builds on ROvis.table and ROvis.plotly.
+    features:
+      - Shiny graph panel UI and server modules
+      - Support for 'plotly', 'echarts4r', 'ggplot2' and 'highcharter' outputs
+      - Accessible, Rijksoverheid-styled data tables in 'shiny' apps
+      - Consistent Rijkshuisstijl layout and styling helpers
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
+
+organisation:
+  name: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
+  uri: "https://www.rivm.nl"
+
+intendedAudience:
+  countries:
+    - NL
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en
+
+maintenance:
+  type: internal
+  contacts:
+    - name: ROvis team
+      email: spin@rivm.nl
+      affiliation: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
